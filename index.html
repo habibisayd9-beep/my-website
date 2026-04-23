@@ -1,0 +1,740 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="Eyad Hossam">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Eyad Hossam | Graphic Design Portfolio</title>
+  <!-- Google Fonts & Simple Icons (Font Awesome CDN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9fafc;
+      color: #1e293b;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* navigation */
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 18px 0;
+      transition: all 0.2s ease;
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #0f172a, #334155);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .logo span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: #475569;
+      display: block;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1e293b;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #3b82f6;
+    }
+
+    /* hero section */
+    .hero {
+      padding: 80px 0 64px 0;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 48px;
+      justify-content: space-between;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .hero-badge {
+      background: #eef2ff;
+      color: #2563eb;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h2 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+      color: #0f172a;
+    }
+
+    .hero-content .highlight {
+      background: linear-gradient(120deg, #2563eb, #38bdf8);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: #334155;
+      margin-bottom: 28px;
+      max-width: 500px;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: #0f172a;
+      color: white;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .btn-primary:hover {
+      background: #1e293b;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border-color: #cbd5e1;
+      background: transparent;
+      color: #1f2937;
+    }
+
+    .btn-outline:hover {
+      border-color: #3b82f6;
+      background: #f8fafc;
+      transform: translateY(-2px);
+    }
+
+    .hero-avatar {
+      flex: 0.8;
+      min-width: 240px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar-card {
+      background: white;
+      border-radius: 32px;
+      padding: 20px;
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .avatar-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 14px rgba(0, 0, 0, 0.05);
+      background: linear-gradient(145deg, #eef2ff, #ffffff);
+    }
+
+    .avatar-card h3 {
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+
+    .avatar-card p {
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    /* section styles */
+    .section {
+      padding: 70px 0;
+      border-top: 1px solid #e9edf2;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 48px;
+      letter-spacing: -0.5px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: #2563eb;
+      border-radius: 4px;
+    }
+
+    /* services / design grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 28px;
+      padding: 32px 24px;
+      transition: 0.25s ease;
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.03);
+      border: 1px solid #edf2f7;
+      text-align: center;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: #cbdff2;
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.08);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #2563eb;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    /* portfolio dummy gallery (graphic design showcase) */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .portfolio-item {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.08);
+      transition: 0.2s;
+      border: 1px solid #eef2ff;
+    }
+
+    .portfolio-item:hover {
+      transform: scale(1.01);
+      border-color: #cbd5e1;
+    }
+
+    .portfolio-img {
+      background: linear-gradient(135deg, #f1f5f9, #e6edf5);
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #2c3e66;
+    }
+
+    .portfolio-img img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portfolio-info {
+      padding: 20px;
+    }
+
+    .portfolio-info h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .portfolio-info p {
+      color: #475569;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eef2ff;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 12px;
+      color: #2563eb;
+    }
+
+    /* contact & info cards */
+    .contact-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: space-between;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px;
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border: 1px solid #eef2ff;
+      transition: all 0.2s;
+    }
+
+    .info-card i {
+      font-size: 2rem;
+      color: #2563eb;
+      background: #eef2ff;
+      padding: 14px;
+      border-radius: 50%;
+    }
+
+    .info-detail h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #5b6e8c;
+    }
+
+    .info-detail p, .info-detail a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    .info-detail a:hover {
+      color: #2563eb;
+      text-decoration: underline;
+    }
+
+    /* footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 32px 0;
+      margin-top: 20px;
+    }
+
+    /* responsiveness */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+      .hero-content h2 {
+        font-size: 2.2rem;
+      }
+      .nav-flex {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .hero-grid {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .hero-content {
+        text-align: center;
+      }
+      .contact-buttons {
+        justify-content: center;
+      }
+      .section-title:after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .section-title {
+        text-align: center;
+        display: block;
+      }
+      .info-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h2 {
+        font-size: 1.9rem;
+      }
+      .btn {
+        padding: 10px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">
+      <h1>Eyad Hossam</h1>
+      <span>graphic design & visual identity</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero / home section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-palette"></i> Graphic Designer</div>
+        <h2>Hi, I'm <span class="highlight">Eyad Hossam</span><br>Abdel-fattah</h2>
+        <p class="hero-desc">Welcome to my profile! By visiting my profile, you're looking for unique, professional, and high-quality designs. I'm an experienced graphic designer. I design posters, logos, YouTube video thumbnails, invitation cards, and offer video editing services. With us, your dreams become reality.</p>
+        <div class="contact-buttons">
+          <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Let's talk</a>
+          <a href="#portfolio" class="btn btn-outline"><i class="fas fa-eye"></i> View work</a>
+        </div>
+      </div>
+      <div class="hero-avatar">
+        <div class="avatar-card">
+          <!-- replaced icon with image; place your avatar at assets/avatar.jpg -->
+          <img src="c:\Users\Elhamd\Downloads\WhatsApp Image 2026-04-21 at 7.24.33 PM.jpeg" alt="Eyad Hossam" class="avatar-img">
+          <!--<div class="avatar-icon"><i class="fas fa-bezier-curve"></i></div>-->
+          <h3>Eyad Hossam</h3>
+          <p>Graphic Designer & Video Editor</p>
+          <div style="margin-top: 16px; font-size: 0.8rem; color:#3b82f6;"><i class="fas fa-map-marker-alt"></i> Cairo, EG</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services / what i do as graphic design -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2 class="section-title">Design expertise</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-drafting-compass"></i></div>
+          <h3>Brand Identity</h3>
+          <p>Logos, color palettes, typography & complete visual language for memorable brands.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-print"></i></div>
+          <h3>Print Design</h3>
+          <p>posters, packaging, and editorial design with high-end finish.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+          <h3>Digital Graphics</h3>
+          <p>Social media visuals, web banners, engaging motion graphics.</p>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio section - graphic design showcase -->
+  <section id="portfolio" class="section" style="background: #ffffff;">
+    <div class="container">
+      <h2 class="section-title">Part of my work</h2>
+      <div class="portfolio-grid">
+        <div class="portfolio-item">
+          <!-- replace placeholder icon with image file assets/portfolio1.jpg -->
+          <div class="portfolio-img">
+            <img src="c:\Users\Elhamd\OneDrive\Pictures\WhatsApp Image 2026-04-21 at 5.29.31 PM (1).jpeg" alt="Busniss Card">
+          </div>
+          <div class="portfolio-info">
+            <h4>Busniss Card</h4>
+            <p>Complete identity design for a professional card </p>
+            <span class="badge">Branding</span>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <!-- replace placeholder icon with image file assets/portfolio2.jpg -->
+          <div class="portfolio-img">
+            <img src="c:\Users\Elhamd\OneDrive\Pictures\WhatsApp Image 2026-04-23 at 3.22.33 AM.jpeg" alt="Logo">
+          </div>
+          <div class="portfolio-info">
+            <h4>Logo poster</h4>
+            <p>Special logo poster that attracts you to take it.</p>
+            <span class="badge">Packaging</span>
+          </div>
+        </div>
+        
+        <div class="portfolio-item">
+          <!-- replace placeholder icon with image file assets/portfolio2.jpg -->
+          <div class="portfolio-img">
+            <img src="c:\Users\Elhamd\OneDrive\Pictures\WhatsApp Image 2026-04-21 at 5.29.31 PM.jpeg" alt="Logo">
+          </div>
+          <div class="portfolio-info">
+            <h4>Logo</h4>
+            <p>Special logo that attracts you to take it.</p>
+            <span class="badge">Packaging</span>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <!-- replace placeholder icon with image file assets/portfolio3.jpg -->
+          <div class="portfolio-img">
+            <img src="c:\Users\Elhamd\OneDrive\Pictures\WhatsApp Image 2026-04-21 at 5.29.36 PM (2).jpeg" alt="Urban Poster Series">
+          </div>
+          <div class="portfolio-info">
+            <h4>Logo poster</h4>
+            <p>I can make logoposters for different persons that can attract attention.</p>
+            <span class="badge">Poster</span>
+          </div>
+        </div>
+         <div class="portfolio-item">
+          <!-- replace placeholder icon with image file assets/portfolio3.jpg -->
+          <div class="portfolio-img">
+            <img src="c:\Users\Elhamd\OneDrive\Pictures\WhatsApp Image 2026-04-21 at 5.29.36 PM (1).jpeg" alt="Urban Poster Series">
+          </div>
+          <div class="portfolio-info">
+            <h4>
+                logo poster</h4>
+            <p>I can make logo posters for different persons that can attract attention.</p>
+            <span class="badge">Poster</span>
+          </div>
+        </div>
+
+
+        <div class="portfolio-item">
+          <!-- replace placeholder icon with image file assets/portfolio4.jpg -->
+          <div class="portfolio-img">
+            <img src="c:\Users\Elhamd\OneDrive\Pictures\WhatsApp Image 2026-04-21 at 5.29.31 PM (2).jpeg" alt="Social Media Kit">
+          </div>
+          <div class="portfolio-info">
+            <h4>Tech logos</h4>
+            <p>Modern, sleek logo designs for technology companies.</p>
+            <span class="badge">Digital</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & info + phone / email direct -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section-title">Let’s connect</h2>
+      <div class="contact-cards">
+        <div class="info-card">
+          <i class="fas fa-phone-alt"></i>
+          <div class="info-detail">
+            <h4>Call / WhatsApp</h4>
+            <p><a href="tel:+201007930627">01007930627</a></p>
+            <small style="color:#5b6e8c;">Egypt · 24/7 creative contact</small>
+          </div>
+        </div>
+        <div class="info-card">
+          <i class="fas fa-envelope"></i>
+          <div class="info-detail">
+            <h4>Email me</h4>
+            <p><a href="mailto:habibisayd9@gmail.com">habibisayd9@gmail.com</a></p>
+            <small style="color:#5b6e8c;">Response within 24h</small>
+          </div>
+        </div>
+   
+        </div>
+      </div>
+      <!-- extra reach-out form optional but friendly -->
+      <div style="margin-top: 48px; background: white; border-radius: 32px; padding: 32px; border: 1px solid #edf2f7;">
+        <h3 style="margin-bottom: 16px; font-weight: 600;">Send a quick message</h3>
+        <form id="contactForm" style="display: flex; flex-direction: column; gap: 20px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+            <input type="text" placeholder="Your name" style="flex:1; padding: 14px 18px; border-radius: 60px; border: 1px solid #cbd5e1; font-family: inherit;" id="nameInput">
+            <input type="email" placeholder="Email address" style="flex:1; padding: 14px 18px; border-radius: 60px; border: 1px solid #cbd5e1; font-family: inherit;" id="emailInput">
+          </div>
+          <textarea rows="3" placeholder="Tell me about your project..." style="padding: 16px; border-radius: 28px; border: 1px solid #cbd5e1; font-family: inherit;" id="msgInput"></textarea>
+          <div style="display: flex; justify-content: flex-end;">
+            <button type="submit" class="btn btn-primary" style="border: none; cursor: pointer;"><i class="fas fa-paper-plane"></i> Send </button>
+          </div>
+          <p id="formFeedback" style="font-size: 0.85rem; color: #2563eb; margin-top: 8px;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Eyad Hossam Abdel-fattah — Graphic Design Portfolio. All creative visions reserved.</p>
+    <p style="margin-top: 10px; font-size: 0.8rem;"><i class="fas fa-mobile-alt"></i> +20 1007930627 · habibisayd9@gmail.com</p>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll for navigation links + basic interactive form feedback
+  document.querySelectorAll('.nav-links a, .btn-primary[href="#contact"], .btn-outline[href="#portfolio"], .btn-primary[href="#contact"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId && targetId.startsWith('#')) {
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          targetElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      }
+    });
+  });
+
+  // extra for "Let's talk" and "View work" 
+  const talkBtn = document.querySelector('.btn-primary[href="#contact"]');
+  if(talkBtn) {
+    talkBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+  const workBtn = document.querySelector('.btn-outline[href="#portfolio"]');
+  if(workBtn) {
+    workBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.querySelector('#portfolio').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  // handle contact form submission (simulate message & show confirmation)
+  const form = document.getElementById('contactForm');
+  const feedback = document.getElementById('formFeedback');
+  
+  if(form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('nameInput')?.value.trim();
+      const email = document.getElementById('emailInput')?.value.trim();
+      const message = document.getElementById('msgInput')?.value.trim();
+      
+      if(!name || !email || !message) {
+        feedback.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please fill in all fields before sending.';
+        feedback.style.color = '#dc2626';
+        setTimeout(() => {
+          feedback.innerHTML = '';
+        }, 2800);
+        return;
+      }
+      if(!email.includes('@') || !email.includes('.')) {
+        feedback.innerHTML = '<i class="fas fa-envelope"></i> Please enter a valid email address.';
+        feedback.style.color = '#dc2626';
+        setTimeout(() => {
+          feedback.innerHTML = '';
+        }, 2800);
+        return;
+      }
+      
+      // success simulation (since static portfolio)
+      feedback.innerHTML = `<i class="fas fa-check-circle"></i> Thanks ${name}! Eyad will get back to you soon at ${email}.`;
+      feedback.style.color = '#10b981';
+      form.reset();
+      setTimeout(() => {
+        feedback.innerHTML = '';
+      }, 4000);
+    });
+  }
+
+  // interactive hover effect or just small dynamic year update optional
+  const footerYear = document.querySelector('footer p');
+  if(footerYear) {
+    const currentYear = new Date().getFullYear();
+    if(footerYear.innerText.includes('2025')) {
+      footerYear.innerText = footerYear.innerText.replace('2025', currentYear);
+    }
+  }
+  
+  // add small console greeting (friendly)
+  console.log("🎨 Eyad Hossam portfolio — Graphic design ready");
+</script>
+</body>
+</html>
